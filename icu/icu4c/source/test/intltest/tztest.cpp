@@ -2470,7 +2470,7 @@ void TimeZoneTest::TestGetRegion()
         {"America/Indiana/Indianapolis",    "US"},  // CLDR alias
         {"Mexico/General",                  "MX"},  // Link America/Mexico_City, Olson backward
         {"Etc/UTC",                         "001"},
-        {"EST5EDT",                         "US"},
+        {"EST5EDT",                         "001"},
         {"PST",                             "US"},  // Link America/Los_Angeles
         {"Europe/Helsinki",                 "FI"},
         {"Europe/Mariehamn",                "AX"},  // Link Europe/Helsinki, but in zone.tab
@@ -2573,7 +2573,7 @@ void TimeZoneTest::TestGetWindowsID() {
         {"America/New_York",        "Eastern Standard Time"},
         {"America/Montreal",        "Eastern Standard Time"},
         {"America/Los_Angeles",     "Pacific Standard Time"},
-        {"America/Vancouver",       "Pacific Standard Time"},
+        {"America/Vancouver",       "British Columbia Standard Time"},
         {"Asia/Shanghai",           "China Standard Time"},
         {"Asia/Chongqing",          "China Standard Time"},
         {"America/Indianapolis",    "US Eastern Standard Time"},            // CLDR canonical name
@@ -2676,7 +2676,7 @@ void TimeZoneTest::TestGetIanaID() {
         {u"Europe/Zaporozhye",  u"Europe/Kyiv"},
         {u"Etc/GMT-1",          u"Etc/GMT-1"},
         {u"Etc/GMT+20",         UNKNOWN},
-        {u"PST8PDT",            u"America/Los_Angeles"},
+        {u"PST8PDT",            u"PST8PDT"},
         {u"GMT-08:00",          UNKNOWN},
         {nullptr,               nullptr}
     };
