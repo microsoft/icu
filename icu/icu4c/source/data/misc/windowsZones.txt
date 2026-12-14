@@ -135,7 +135,6 @@ windowsZones:table(nofallback){
         }
         "Central Asia Standard Time"{
             001{"Asia/Bishkek"}
-            AQ{"Antarctica/Vostok"}
             IO{"Indian/Chagos"}
             KG{"Asia/Bishkek"}
             ZZ{"Etc/GMT-6"}

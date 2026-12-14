@@ -683,9 +683,6 @@ metaZones:table(nofallback){
         Volgograd{
             001{"Europe/Volgograd"}
         }
-        Vostok{
-            001{"Antarctica/Vostok"}
-        }
         Wake{
             001{"Pacific/Wake"}
         }
@@ -859,7 +856,6 @@ metaZones:table(nofallback){
         vene{"Venezuela"}
         vlad{"Vladivostok"}
         volg{"Volgograd"}
-        vost{"Vostok"}
         wake{"Wake"}
         wall{"Wallis"}
         yaku{"Yakutsk"}
@@ -2833,11 +2829,6 @@ metaZones:table(nofallback){
                 "GMT",
             }
         }
-        "Antarctica:Vostok"{
-            {
-                "Vostok",
-            }
-        }
         "Arctic:Longyearbyen"{
             {
                 "Europe_Central",
@@ -3760,6 +3751,16 @@ metaZones:table(nofallback){
                 "Australia_Eastern",
             }
         }
+        "CST6CDT"{
+            {
+                "America_Central",
+            }
+        }
+        "EST5EDT"{
+            {
+                "America_Eastern",
+            }
+        }
         "Etc:GMT"{
             {
                 "GMT",
@@ -4337,6 +4338,16 @@ metaZones:table(nofallback){
         "Indian:Reunion"{
             {
                 "Reunion",
+            }
+        }
+        "MST7MDT"{
+            {
+                "America_Mountain",
+            }
+        }
+        "PST8PDT"{
+            {
+                "America_Pacific",
             }
         }
         "Pacific:Apia"{

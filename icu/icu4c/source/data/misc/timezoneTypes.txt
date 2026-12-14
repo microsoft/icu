@@ -408,7 +408,6 @@ timezoneTypes:table(nofallback){
             "Antarctica:Rothera"{"aqrot"}
             "Antarctica:Syowa"{"aqsyw"}
             "Antarctica:Troll"{"aqtrl"}
-            "Antarctica:Vostok"{"aqvos"}
             "Arctic:Longyearbyen"{"sjlyr"}
             "Asia:Aden"{"yeade"}
             "Asia:Almaty"{"kzala"}

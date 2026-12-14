@@ -2405,6 +2405,11 @@ static struct   {
       {"Europe/Dublin",       "en", true, TimeZone::SHORT, "GMT+1" /*"IST"*/},
       {"Europe/Dublin",       "en", true, TimeZone::LONG,  "Irish Standard Time"},
 
+      {"CST6CDT",             "en", false, TimeZone::LONG,  "Central Standard Time"},
+      {"EST5EDT",             "en", false, TimeZone::LONG,  "Eastern Standard Time"},
+      {"MST7MDT",             "en", false, TimeZone::LONG,  "Mountain Standard Time"},
+      {"PST8PDT",             "en", false, TimeZone::LONG,  "Pacific Standard Time"},
+
       {nullptr, nullptr, false, TimeZone::SHORT, nullptr}   // nullptr values terminate list
     };
 
@@ -2574,6 +2579,10 @@ void TimeZoneTest::TestGetWindowsID() {
         {"America/Montreal",        "Eastern Standard Time"},
         {"America/Los_Angeles",     "Pacific Standard Time"},
         {"America/Vancouver",       "British Columbia Standard Time"},
+        {"America/Edmonton",        "Alberta Standard Time"},
+        {"America/Inuvik",          "Alberta Standard Time"},
+        {"America/Winnipeg",        "Manitoba Standard Time"},
+        {"Asia/Almaty",             "West Asia Standard Time"},
         {"Asia/Shanghai",           "China Standard Time"},
         {"Asia/Chongqing",          "China Standard Time"},
         {"America/Indianapolis",    "US Eastern Standard Time"},            // CLDR canonical name
@@ -2607,6 +2616,11 @@ void TimeZoneTest::TestGetIDForWindowsID() {
         {"China Standard Time",        nullptr, "Asia/Shanghai"},
         {"China Standard Time",        "CN",    "Asia/Shanghai"},
         {"China Standard Time",        "HK",    "Asia/Hong_Kong"},
+        {"British Columbia Standard Time", "CA", "America/Vancouver"},
+        {"Alberta Standard Time",          "CA", "America/Edmonton"},
+        {"Manitoba Standard Time",         "CA", "America/Winnipeg"},
+        {"West Asia Standard Time",       "KZ", "Asia/Oral"},
+        {"Central Asia Standard Time",    "AQ", "Asia/Bishkek"},
         {"Mid-Atlantic Standard Time", nullptr, ""}, // No tz database mapping
         {"Bogus",                      nullptr, ""},
         {nullptr,                      nullptr, nullptr},
