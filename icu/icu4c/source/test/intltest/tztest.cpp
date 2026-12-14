@@ -2405,6 +2405,11 @@ static struct   {
       {"Europe/Dublin",       "en", true, TimeZone::SHORT, "GMT+1" /*"IST"*/},
       {"Europe/Dublin",       "en", true, TimeZone::LONG,  "Irish Standard Time"},
 
+      {"CST6CDT",             "en", false, TimeZone::LONG,  "Central Standard Time"},
+      {"EST5EDT",             "en", false, TimeZone::LONG,  "Eastern Standard Time"},
+      {"MST7MDT",             "en", false, TimeZone::LONG,  "Mountain Standard Time"},
+      {"PST8PDT",             "en", false, TimeZone::LONG,  "Pacific Standard Time"},
+
       {nullptr, nullptr, false, TimeZone::SHORT, nullptr}   // nullptr values terminate list
     };
 
@@ -2470,7 +2475,7 @@ void TimeZoneTest::TestGetRegion()
         {"America/Indiana/Indianapolis",    "US"},  // CLDR alias
         {"Mexico/General",                  "MX"},  // Link America/Mexico_City, Olson backward
         {"Etc/UTC",                         "001"},
-        {"EST5EDT",                         "US"},
+        {"EST5EDT",                         "001"},
         {"PST",                             "US"},  // Link America/Los_Angeles
         {"Europe/Helsinki",                 "FI"},
         {"Europe/Mariehamn",                "AX"},  // Link Europe/Helsinki, but in zone.tab
@@ -2573,7 +2578,11 @@ void TimeZoneTest::TestGetWindowsID() {
         {"America/New_York",        "Eastern Standard Time"},
         {"America/Montreal",        "Eastern Standard Time"},
         {"America/Los_Angeles",     "Pacific Standard Time"},
-        {"America/Vancouver",       "Pacific Standard Time"},
+        {"America/Vancouver",       "British Columbia Standard Time"},
+        {"America/Edmonton",        "Alberta Standard Time"},
+        {"America/Inuvik",          "Alberta Standard Time"},
+        {"America/Winnipeg",        "Manitoba Standard Time"},
+        {"Asia/Almaty",             "West Asia Standard Time"},
         {"Asia/Shanghai",           "China Standard Time"},
         {"Asia/Chongqing",          "China Standard Time"},
         {"America/Indianapolis",    "US Eastern Standard Time"},            // CLDR canonical name
@@ -2607,6 +2616,11 @@ void TimeZoneTest::TestGetIDForWindowsID() {
         {"China Standard Time",        nullptr, "Asia/Shanghai"},
         {"China Standard Time",        "CN",    "Asia/Shanghai"},
         {"China Standard Time",        "HK",    "Asia/Hong_Kong"},
+        {"British Columbia Standard Time", "CA", "America/Vancouver"},
+        {"Alberta Standard Time",          "CA", "America/Edmonton"},
+        {"Manitoba Standard Time",         "CA", "America/Winnipeg"},
+        {"West Asia Standard Time",       "KZ", "Asia/Oral"},
+        {"Central Asia Standard Time",    "AQ", "Asia/Bishkek"},
         {"Mid-Atlantic Standard Time", nullptr, ""}, // No tz database mapping
         {"Bogus",                      nullptr, ""},
         {nullptr,                      nullptr, nullptr},
@@ -2676,7 +2690,7 @@ void TimeZoneTest::TestGetIanaID() {
         {u"Europe/Zaporozhye",  u"Europe/Kyiv"},
         {u"Etc/GMT-1",          u"Etc/GMT-1"},
         {u"Etc/GMT+20",         UNKNOWN},
-        {u"PST8PDT",            u"America/Los_Angeles"},
+        {u"PST8PDT",            u"PST8PDT"},
         {u"GMT-08:00",          UNKNOWN},
         {nullptr,               nullptr}
     };
