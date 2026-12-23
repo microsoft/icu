@@ -1691,7 +1691,7 @@ enumCharNamesFn(void *context,
 
     if(length<=0 || length!=(int32_t)strlen(name)) {
         /* should not be called with an empty string or invalid length */
-        log_err("u_enumCharName(0x%lx)=%s but length=%ld\n", code, name, length);
+        log_err("u_enumCharName(0x%x)=%s but length=%d\n", code, name, length);
         return true;
     }
 
