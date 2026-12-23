@@ -895,10 +895,10 @@ static void TestIdentifier()
     const UChar32 sampleNonJavaIDStart[] = {0x0020, 0x2030, 0x0082};
     const UChar32 sampleJavaIDPart[] = {0x005f, 0x0032, 0x0045};
     const UChar32 sampleNonJavaIDPart[] = {0x2030, 0x2020, 0x0020};
-    const UChar32 sampleUnicodeIDStart[] = {0x0250, 0x00e2, 0x0061};
-    const UChar32 sampleNonUnicodeIDStart[] = {0x2000, 0x000a, 0x2019};
-    const UChar32 sampleUnicodeIDPart[] = {0x005f, 0x0032, 0x0045};
-    const UChar32 sampleNonUnicodeIDPart[] = {0x2030, 0x00a3, 0x0020};
+    const UChar32 sampleUnicodeIDStart[] = {0x0250, 0x00e2, 0x0061, 0x1885, 0x212e, 0x309b};
+    const UChar32 sampleNonUnicodeIDStart[] = {0x2000, 0x000a, 0x2019, 0x2e2f};
+    const UChar32 sampleUnicodeIDPart[] = {0x005f, 0x0032, 0x0045, 0x1886, 0x212e, 0x309c};
+    const UChar32 sampleNonUnicodeIDPart[] = {0x2030, 0x00a3, 0x0020, 0x2019, 0x2e2f};
     const UChar32 sampleIDIgnore[] = {0x0006, 0x0010, 0x206b, 0x85};
     const UChar32 sampleNonIDIgnore[] = {0x0075, 0x00a3, 0x0061};
 
@@ -1691,7 +1691,7 @@ enumCharNamesFn(void *context,
 
     if(length<=0 || length!=(int32_t)strlen(name)) {
         /* should not be called with an empty string or invalid length */
-        log_err("u_enumCharName(0x%lx)=%s but length=%ld\n", name, length);
+        log_err("u_enumCharName(0x%x)=%s but length=%d\n", code, name, length);
         return true;
     }
 
@@ -1786,7 +1786,7 @@ TestCharNames() {
         return;
     }
     if(length<83) { /* Unicode 3.2 max char name length */
-        log_err("uprv_getMaxCharNameLength()=%d is too short");
+        log_err("uprv_getMaxCharNameLength()=%d is too short", length);
     }
     /* ### TODO same tests for max ISO comment length as for max name length */
 
@@ -3022,8 +3022,8 @@ TestNumericProperties(void) {
         { 0x4e07, U_NT_NUMERIC, 10000. },
         { 0x12432, U_NT_NUMERIC, 216000. },
         { 0x12433, U_NT_NUMERIC, 432000. },
+        { 0x5146, U_NT_NUMERIC, 1000000. },
         { 0x4ebf, U_NT_NUMERIC, 100000000. },
-        { 0x5146, U_NT_NUMERIC, 1000000000000. },
         { -1, U_NT_NONE, U_NO_NUMERIC_VALUE },
         { 0x61, U_NT_NONE, U_NO_NUMERIC_VALUE },
         { 0x3000, U_NT_NONE, U_NO_NUMERIC_VALUE },
